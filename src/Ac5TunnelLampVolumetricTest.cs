@@ -28,6 +28,7 @@ namespace SP2AC5Tunnel
             float colorB = Mathf.Clamp01(Ac5Params.F("LampVolumetricTest", "ColorB", 0.82f));
             int segments = Mathf.Clamp(Ac5Params.I("LampVolumetricTest", "Segments", 16), 6, 32);
             bool scatterHalo = Ac5Params.B("LampVolumetricTest", "ScatterHalo", true);
+            bool showCone = Ac5Params.B("LampVolumetricTest", "ShowCone", false);
             int haloCount = Mathf.Clamp(Ac5Params.I("LampVolumetricTest", "HaloCount", 5), 2, 12);
             float haloOpacity = Mathf.Clamp01(Ac5Params.F("LampVolumetricTest", "HaloOpacity", 0.08f));
             float haloSizeStart = Mathf.Max(0.5f, Ac5Params.F("LampVolumetricTest", "HaloSizeStart", 6f));
@@ -65,32 +66,36 @@ namespace SP2AC5Tunnel
                 inward.Normalize();
                 Vector3 dir = (inward + Vector3.down * downTilt).normalized;
                 Vector3 start = pos + inward * startOffset;
-                AddCone(verts, uvs, colors, tris, start, dir, length, topRadius, bottomRadius,
-                    segments, color, opacity);
+                if (showCone)
+                {
+                    AddCone(verts, uvs, colors, tris, start, dir, length, topRadius, bottomRadius,
+                        segments, color, opacity);
+                }
             }
 
-            if (verts.Count == 0)
-                return 0;
-            Mesh mesh = new Mesh();
-            mesh.name = "AC5 Lamp Volumetric Cones";
-            mesh.SetVertices(verts);
-            mesh.SetUVs(0, uvs);
-            mesh.SetColors(colors);
-            mesh.SetTriangles(tris, 0, false);
-            mesh.RecalculateBounds();
+            if (showCone && verts.Count > 0)
+            {
+                Mesh mesh = new Mesh();
+                mesh.name = "AC5 Lamp Volumetric Cones";
+                mesh.SetVertices(verts);
+                mesh.SetUVs(0, uvs);
+                mesh.SetColors(colors);
+                mesh.SetTriangles(tris, 0, false);
+                mesh.RecalculateBounds();
 
-            GameObject go = new GameObject("AC5 Lamp Volumetric Cones");
-            go.layer = 20;
-            go.transform.SetParent(root, false);
-            go.transform.localPosition = Vector3.zero;
-            go.transform.localRotation = Quaternion.identity;
-            go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            MeshRenderer renderer = go.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = mat;
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-            renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
-            renderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+                GameObject go = new GameObject("AC5 Lamp Volumetric Cones");
+                go.layer = 20;
+                go.transform.SetParent(root, false);
+                go.transform.localPosition = Vector3.zero;
+                go.transform.localRotation = Quaternion.identity;
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                MeshRenderer renderer = go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = mat;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+                renderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+            }
 
             int haloObjects = 0;
             if (scatterHalo)
@@ -152,6 +157,7 @@ namespace SP2AC5Tunnel
                 " topR=" + topRadius.ToString("F1") +
                 " bottomR=" + bottomRadius.ToString("F1") +
                 " opacity=" + opacity.ToString("F2") +
+                " showCone=" + showCone +
                 " scatterHalo=" + scatterHalo +
                 " halos=" + haloObjects +
                 " haloOpacity=" + haloOpacity.ToString("F2") +
