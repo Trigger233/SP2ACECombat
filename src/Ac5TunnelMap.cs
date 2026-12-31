@@ -54,9 +54,8 @@ namespace SP2AC5Tunnel
             // Objects keep the baked-lighting look of the AC5 textures (unlit),
             // but the arena ground must react to day/night: use URP's lit
             // shader so the grass darkens at night instead of glowing neon green.
-            Shader groundShader = FindLitShader();
-            if (groundShader == null)
-                groundShader = shader;
+            Shader litShader = FindLitShader();
+            Shader groundShader = litShader != null ? litShader : shader;
             Material groundMaterial = CreateArenaGroundMaterial(groundShader);
             // Original AC5 ground atlas for the city plateau (north of the
             // tunnel): the city looks wrong on the bright high-res grass.
@@ -131,6 +130,15 @@ namespace SP2AC5Tunnel
                 mc.sharedMesh = mesh;
                 mc.convex = false;
             }
+
+            int normalTestTriangles = 0;
+            if (litShader != null)
+                normalTestTriangles = Ac5TunnelNormalTest.Build(root.transform, pack, litShader, objectMaterials);
+            int wallNormalTestTriangles = 0;
+            if (litShader != null)
+                wallNormalTestTriangles = Ac5TunnelWallNormalTest.Build(root.transform, pack, litShader, objectMaterials);
+            int volumetricShafts = Ac5TunnelVolumetricTest.Build(root.transform);
+            int lampVolumetricCount = Ac5TunnelLampVolumetricTest.Build(root.transform);
 
             terrainTriangles = 0;
             for (int t = 0; t < pack.TerrainChunks.Length; t++)
@@ -421,6 +429,10 @@ namespace SP2AC5Tunnel
                 " bossParts=" + bossPartsBuilt +
                 " bossVerts=" + bossVertsBuilt +
                 " ground=arena-procedural" +
+                " normalTestTriangles=" + normalTestTriangles +
+                " wallNormalTestTriangles=" + wallNormalTestTriangles +
+                " volumetricShafts=" + volumetricShafts +
+                " lampVolumetricCount=" + lampVolumetricCount +
                 " shader=" + shader.name +
                 " groundShader=" + groundMaterial.shader.name);
             return root;
@@ -1230,20 +1242,27 @@ namespace SP2AC5Tunnel
 
         private readonly List<DoorRuntime> _doors = new List<DoorRuntime>();
         private readonly List<Vector3> _triggerPointsFast = new List<Vector3>();
+        private readonly List<float> _triggerSpeedsFast = new List<float>();
         private readonly List<Vector3> _triggerPointsAny = new List<Vector3>();
+        private readonly List<Vector3> _triggerPointsAircraft = new List<Vector3>();
         private readonly List<Vector3> _triggerPointsEnemy = new List<Vector3>();
         private bool _networkControlled;
         private bool _warned;
         private int _lastSourceSignature = -1;
-        // 2026-12-30: close-on-approach detection distances were greatly
-        // reduced (was enter 480 m / exit 720 m / group radius 720 m) so the
-        // remaining mode-0 doors only react when a fast aircraft is very close.
+        // 0.13.93: Mode0EnterDistance/Mode0ExitDistance are upper caps for the
+        // speed-scaled thresholds. Mode0EnterSeconds/Mode0ExitSeconds give the
+        // time-to-gate lead and trailing release used for each target speed.
         private static float Mode0EnterDistance { get { return Ac5Params.F("Doors", "Mode0EnterDistance", 120f); } }
         private static float Mode0ExitDistance { get { return Ac5Params.F("Doors", "Mode0ExitDistance", 200f); } }
         private static float Mode0GroupRadius { get { return Ac5Params.F("Doors", "Mode0GroupRadius", 200f); } }
         private static float Mode0EnemyOpenDistance { get { return Ac5Params.F("Doors", "Mode0EnemyOpenDistance", 2500f); } }
         private static float Mode1EnterDistance { get { return Ac5Params.F("Doors", "Mode1EnterDistance", 1200f); } }
         private static float Mode1ExitDistance { get { return Ac5Params.F("Doors", "Mode1ExitDistance", 1600f); } }
+        // 0.13.93: mode-0 start/stop distances are time-based so a slow aircraft
+        // does not trigger the gate while it is still far from the doorway.
+        // The old fixed distances remain as maximum caps.
+        private static float Mode0EnterSeconds { get { return Ac5Params.F("Doors", "Mode0EnterSeconds", 0.5f); } }
+        private static float Mode0ExitSeconds { get { return Ac5Params.F("Doors", "Mode0ExitSeconds", 0.8f); } }
 
         internal void AddDoor(Transform t, TunnelDoor data, MeshRenderer renderer)
         {
@@ -1323,14 +1342,17 @@ namespace SP2AC5Tunnel
                 //   anyAircraft + on-foot avatars   -> open-on-approach mode 1
                 // So walking players can still open ordinary automatic doors,
                 // but only fast aircraft can make the high-low-bar gates close.
-                // Mode 0 additionally counts the fast aircraft within
-                // Mode0GroupRadius of the gate: only a single one may close
-                // it. Two or more nearby (a group flying together) keep the
-                // gate open so nobody is trapped in the doorway.
+                // Mode 0 uses the nearest fast aircraft's tunnel speed to scale
+                // its enter/exit distances. It also counts every aircraft
+                // within Mode0GroupRadius of the gate: two or more nearby
+                // (including slow propellers) keep the gate open so nobody is
+                // trapped in the doorway.
                 // All positions are floating-origin scene coordinates, the same
                 // space as transform.TransformPoint below.
                 _triggerPointsFast.Clear();
+                _triggerSpeedsFast.Clear();
                 _triggerPointsAny.Clear();
+                _triggerPointsAircraft.Clear();
                 int fastCount = 0;
                 int slowAircraftCount = 0;
                 int outsideCount = 0;
@@ -1353,9 +1375,12 @@ namespace SP2AC5Tunnel
                         else
                         {
                             _triggerPointsAny.Add(ac.Position);
+                            _triggerPointsAircraft.Add(ac.Position);
+                            Vector3 localVelocity = transform.InverseTransformDirection(ac.Velocity);
                             if (ac.Velocity.magnitude > 60f)
                             {
                                 _triggerPointsFast.Add(ac.Position);
+                                _triggerSpeedsFast.Add(Mathf.Abs(localVelocity.z));
                                 fastCount++;
                             }
                             else
@@ -1395,7 +1420,8 @@ namespace SP2AC5Tunnel
                         " fastAircraft=" + fastCount + " slowAircraft=" + slowAircraftCount +
                         " outsideTunnel=" + outsideCount + " onFootInside=" + onFootCount +
                         " enemyAircraft=" + enemyCount +
-                        " (mode0 closes only for a single fast aircraft within " + Mode0GroupRadius.ToString("F0") + "m)");
+                        " (mode0 enter/exit scale with tunnel speed; any 2 aircraft within " +
+                        Mode0GroupRadius.ToString("F0") + "m keep it open)");
                 }
 
                 float dt = Time.deltaTime;
@@ -1404,27 +1430,56 @@ namespace SP2AC5Tunnel
                     DoorRuntime d = _doors[i];
                     Vector3 center = transform.TransformPoint(d.Data.TriggerCenter);
                     float distance = float.MaxValue;
-                    int nearFast = 0;
+                    int nearAircraft = 0;
+                    int nearestFastIndex = -1;
                     List<Vector3> pts = d.Data.Mode == 0 ? _triggerPointsFast : _triggerPointsAny;
                     for (int p = 0; p < pts.Count; p++)
                     {
                         float dd = Vector3.Distance(pts[p], center);
                         if (dd < distance)
+                        {
                             distance = dd;
-                        if (d.Data.Mode == 0 && dd <= Mode0GroupRadius)
-                            nearFast++;
+                            if (d.Data.Mode == 0)
+                                nearestFastIndex = p;
+                        }
+                    }
+                    if (d.Data.Mode == 0)
+                    {
+                        for (int p = 0; p < _triggerPointsAircraft.Count; p++)
+                        {
+                            if (Vector3.Distance(_triggerPointsAircraft[p], center) <= Mode0GroupRadius)
+                                nearAircraft++;
+                        }
                     }
                     float enemyDistance = float.MaxValue;
                     for (int p = 0; p < _triggerPointsEnemy.Count; p++)
                         enemyDistance = Mathf.Min(enemyDistance, Vector3.Distance(_triggerPointsEnemy[p], center));
                     if (d.Data.Mode == 1)
                         distance = Mathf.Min(distance, enemyDistance);
-                    float enter = d.Data.Mode == 0 ? Mode0EnterDistance : Mode1EnterDistance;
-                    float exit = d.Data.Mode == 0 ? Mode0ExitDistance : Mode1ExitDistance;
-                    bool engaged = d.Engaged;
-                    if (d.Data.Mode == 0 && nearFast >= 2)
+                    float targetSpeed = 0f;
+                    if (d.Data.Mode == 0 && nearestFastIndex >= 0 && nearestFastIndex < _triggerSpeedsFast.Count)
+                        targetSpeed = _triggerSpeedsFast[nearestFastIndex];
+                    float enter;
+                    float exit;
+                    if (d.Data.Mode == 0)
                     {
-                        // A group of fast aircraft is at the gate: stay open.
+                        // Time-to-gate lead and trailing hysteresis. At 250 m/s
+                        // this is still 120 m / 200 m (the old fixed values);
+                        // at 70 m/s it is 35 m / 56 m instead of 120 m / 200 m.
+                        enter = Mathf.Min(Mode0EnterDistance, Mathf.Max(0f, targetSpeed * Mode0EnterSeconds));
+                        exit = Mathf.Min(Mode0ExitDistance, Mathf.Max(enter + 15f, targetSpeed * Mode0ExitSeconds));
+                    }
+                    else
+                    {
+                        enter = Mode1EnterDistance;
+                        exit = Mode1ExitDistance;
+                    }
+                    bool engaged = d.Engaged;
+                    if (d.Data.Mode == 0 && nearAircraft >= 2)
+                    {
+                        // Any group of aircraft (including slow propellers) at the
+                        // gate: stay open so a trailing slow aircraft is never
+                        // caught by a gate triggered by a faster aircraft.
                         engaged = false;
                     }
                     else if (distance <= enter)
@@ -1437,9 +1492,14 @@ namespace SP2AC5Tunnel
                     {
                         d.Engaged = engaged;
                         bool opening = d.Data.Mode == 0 ? !engaged : engaged;
+                        string mode0Detail = d.Data.Mode == 0
+                            ? ", targetSpeed=" + targetSpeed.ToString("F0") + "m/s, enter=" +
+                              enter.ToString("F0") + "m, exit=" + exit.ToString("F0") + "m"
+                            : string.Empty;
                         Ac5TunnelPlugin.Log.LogInfo(
                             "[AC5Tunnel] door " + i + (opening ? " opens" : " closes") +
-                            " on approach (distance=" + distance.ToString("F0") + "m, triggerZ=" +
+                            " on approach (distance=" + distance.ToString("F0") + "m" + mode0Detail +
+                            ", triggerZ=" +
                             d.Data.TriggerCenter.z.ToString("F0") + ")");
                     }
                     bool closed = d.Data.Mode == 0 ? d.Engaged : !d.Engaged;

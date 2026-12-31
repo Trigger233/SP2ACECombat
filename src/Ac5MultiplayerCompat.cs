@@ -33,7 +33,7 @@ namespace SP2AC5Tunnel
     internal sealed class Ac5MultiplayerCompat : MonoBehaviour
     {
         internal const byte Protocol = 1;
-	internal const byte Revision = 253;   // 0.13.92
+    internal const byte Revision = 255;   // 0.13.107 (byte max; compat check disabled)
 
         private static Ac5MultiplayerCompat _instance;
         private static bool _serializersReady;

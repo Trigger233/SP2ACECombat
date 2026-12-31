@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace SP2AC5Tunnel
 {
-[BepInPlugin("local.sp2.ac5tunnel", "Null的服务器资源包-皇牌空战", "0.13.92")]
+[BepInPlugin("local.sp2.ac5tunnel", "Null的服务器资源包-皇牌空战", "0.13.107")]
     public class Ac5TunnelPlugin : BaseUnityPlugin
     {
         public const string StartId = "AC5FortressApproach";
