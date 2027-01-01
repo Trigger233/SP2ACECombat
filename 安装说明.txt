@@ -1,83 +1,61 @@
-﻿Null的服务器资源包-皇牌空战（癫疯之作）— SP2 AC5 M27a 隧道竞技场
-版本 0.13.92（Revision 253）
+皇牌空战·隧道风暴 — SP2 AC5 M27a 隧道竞技场 mod
+（原名「癫疯之作」，0.13.132 起更名；插件显示名仍为 Null的服务器资源包-皇牌空战）
+版本 0.13.196（Revision 255）
 
 【怎么装】
 1. 需要 SimplePlanes 2 已经装好 BepInEx 5（游戏根目录下能看到 BepInEx 文件夹）。
-2. 把本压缩包整个解压到 SimplePlanes 2 游戏根目录（和 SimplePlanes 2.exe 同一层），提示合并/覆盖时选“是”。装好后的路径：
+2. 把本压缩包整个解压到 SimplePlanes 2 游戏根目录（和 SimplePlanes 2.exe 同一层），提示合并/覆盖时选“是”。装好后的主要路径：
    BepInEx\plugins\SP2AC5Tunnel\SP2AC5Tunnel.dll
    BepInEx\plugins\SP2AC5Tunnel\resources\assets.pack
+   BepInEx\plugins\SP2AC5Tunnel\resources\params.cfg
    BepInEx\plugins\SP2AC5Tunnel\resources\ground_albedo.png
    BepInEx\plugins\SP2AC5Tunnel\resources\ground_normal.png
    BepInEx\plugins\SP2AC5Tunnel\resources\tunnel_minimap.png
-   BepInEx\plugins\SP2AC5Tunnel\resources\params.cfg
-   BepInEx\plugins\SP2AC5Tunnel\resources\music\*.ogg（隧道音乐 3 首）
-3. 0.13.26 起开发时把资源/参数拆出 DLL 方便编辑，但发布仍然是一个完整压缩包。现在的 SP2AC5Tunnel.dll 只有约 590 KB，贴图/隧道/城市/敌人/白鸟/小地图数据都在 resources\assets.pack。直接整包覆盖旧版即可，不要只拿新 DLL 去覆盖 0.13.25 的 81 MB 旧版。
-4. 如果插件目录里已经有 params.local.cfg，那是你本机 Gravy 的覆盖设置，留在原处即可；压缩包不包含它，也不要把它分享给别人。想恢复默认参数，删掉它即可。
-5. 若之前装过旧版 SP2SoundReplace（1.6.0 或更早），请更新到 1.6.1 或更新（已移除隧道音乐），否则隧道里会同时播放两份音乐。
+   BepInEx\plugins\SP2AC5Tunnel\resources\hud_*.png
+   BepInEx\plugins\SP2AC5Tunnel\resources\music\*.ogg 与 titles.txt
+   BepInEx\plugins\SP2AC5Tunnel\resources\soundreplace\
+3. 直接整包覆盖旧版即可，不要只拿新 DLL 去覆盖旧版资源。0.13.196 的 DLL 约 0.8 MB，贴图/模型/幽灵机/小地图等数据主要在 resources\assets.pack（约 87 MB）。
+4. 如果插件目录里已经有 params.local.cfg，那是本机 Gravy 的覆盖设置，留在原处即可；压缩包不包含它，也不要把它分享给别人。想恢复默认参数，删掉它即可。
+5. 音效替换已并入主 mod，由 [SoundReplace] Enabled 控制并默认开启。若还装着独立的 SP2SoundReplace 插件，请先移除它，避免重复替换音效。
 
 【多人】
-- 所有玩家必须使用同一个版本（0.13.92 / Revision 253）。0.13.16 起不再做联机版本兼容性检测（日志里不再有 MP compat 那一行）；请自行确认大家版本一致。版本不一致时地图仍会在同一位置生成，但 HUD/幽灵/新玩法可能不同步。
+- 所有玩家必须使用同一个版本（0.13.196 / Revision 255）。0.13.16 起不再做联机版本兼容性检测；请自行确认大家版本一致。版本不一致时地图仍会在同一位置生成，但 HUD/幽灵/新玩法可能不同步。
 - 主机开局的出生点请选：AC5FortressApproach / AC5FortressNorth / AC5FortressStraightSouth / AC5FortressStraightNorth。
-  0.13.25 起竞技场已整体搬到远离原版 SP2 世界的位置：这 4 个起点的 ID 不变，但坐标已更新到新位置
-  （AC5FortressApproach=(500000,1328,-400000)、North=(500000,1308,-480500)、
-  StraightSouth=(499810.5,242.5,-423000)、StraightNorth=(499810.5,242.5,-445500)）。
-  旧版保存过这几个起点的玩家不需要手动删除：进一次对局就会自动刷新到新坐标（日志会出现 updated DefaultMap start '...' at (...)）。新装玩家日志是 added DefaultMap start。
-- 中途才装好 mod 的玩家需要重新进一次对局，才会刷新到岛上的出生点。
+  竞技场已整体搬到远离原版 SP2 世界的位置；旧版保存过这几个起点的玩家，进一次对局会自动刷新到新坐标。
+- 中间才装好 mod 的玩家，需要重新进一次对局，才会刷新到岛上的出生点。
 - 隧道里的敌方单位由主机统一模拟；白鸟 BOSS 只能由主机生成，各端共用主机同步的状态。
-- 如果同时装了 SP2SandboxAdmin：请使用 1.9.778 或更新。旧版（1.9.777 及更早）的“关闭PVP”会在活动中强行把玩家改回原队，和本 mod 的竞速队伍规则冲突。
+【从 0.13.132 到 0.13.196 的玩家可感知改动】
+- AC5 Chase View（第三人称追尾）：在游戏相机切换里新增视角；机后上方跟随，随飞机滚转、速度拉远、加速度镜头偏移。按住鼠标左键拖动环视，松开平滑回正。同样显示 AC5 HUD、武器栏、目标框和右下角飞机图标。
+- 相机“注视敌机”：在游戏原版 Settings → Controls → Craft 里找到 Look at Target (AC5) 并绑定按键（没有默认键位）。按住或切换后，AC5 HUD View / AC5 Chase View 会平滑转向当前选中目标；第三人称会绕着飞机旋转并让目标居中。屏幕下方会出现纸飞机，指示玩家飞机相对当前相机朝向的机头方向。
+- 幽灵机扩展到 AC7 全部 48 型可驾驶机体（含 DLC 与 Top Gun 变体）：每次进入隧道随机换一种，不会连续两次相同；敌机仍保持 F-22A / F-16C / Su-37。部分新导出机型为低模外观。[Ghost] AllAC7Models 可开关（默认开）。
+- HUD：右下角飞机图标在出生/重生时立即生成；目标框改为 AC7 样式并随距离缩放，锁定显示 X；选中目标慢闪、所有目标显示名字；可点击目标框切换当前目标，友军显示蓝色；新增 HIT / DESTROYED 提示。
+- DMG 口径更新：按部件受损比例从高到低排序，取最严重的 30%（向上取整、至少 1 个），累加 (最大血量 − 当前血量) / 最大血量，再乘 100 显示；可以超过 100%。不再使用机翼面积/整机总血量口径。
+- 机炮曳光增强只作用于本地玩家自己的枪；白色半透明尾迹改为沿子弹路径留在世界空间、再按时间淡出的线，不再给其他玩家/AI 的子弹叠加。
+- 敌方导弹改为比例导引（当前 [Missiles] ProportionalNavigationGain = 0.3），仍保留 15°/秒最大转向；其余速度、寿命、最小发射距离和碰炸规则不变。
+- 隧道音乐扩充到 10 首并显示真实曲名；小地图左上角显示当前曲目；Gravy 菜单隐藏了一批不常用设置（仍可在 BepInEx 配置里找到）。
+- 其他：目标切换只考虑隧道内目标；可显示其他玩家瞄准你的射线；增强爆炸只在隧道内；mode 1 门按速度提前打开；隧道单位/白鸟 BOSS/竞速/减时等规则保留。
 
-【0.13.26–0.13.92 主要更新】
-- 资源/机制/参数拆分：0.13.26 起 DLL 只含机制，贴图/模型/小地图等外置到 resources；0.13.36 起支持 params.local.cfg 本地覆盖；开发时拆成代码/参数/资源便于编辑，发布压缩包仍然合成一个完整包。
-- 小地图（0.13.27–0.13.35 重做，0.13.83 增强）：UGUI/GPU 绘制整张真实隧道平面图（heading-up，玩家箭头固定朝上）；右侧全隧道预览条；被锁定时小地图变红。新增：敌机、所有玩家飞机和自己 = 白色纸飞机；地面 AA/SAM = 白色方点；所有敌方导弹 = 短白线；当前选中目标图标缓慢闪烁；自动缩放以你和选中目标的中点为中心，目标在身后也保证在视野内。`[Minimap]` 可调 AutoZoom / AutoZoomMargin / SelectedBlinkSeconds。
-- AC5 HUD（0.13.56–0.13.92）：`AC5 HUD View` 第一人称机头视角加入相机列表（用游戏切换视角键选中）；左键拖动转头、滚轮只缩窄 FOV；俯仰梯、航向带、SPEED/ALT 标尺、速度矢量、W 机头标（显示时隐藏原生机枪准星）、动态武器栏、SPEED 侧油门线（从下往上，读喷气发动机平滑油门）、加力带框 A/B。GUN 只算当前选中炮；非机炮武器按名字始终显示；只有选中武器有框；DMG 含结构损失与存活部件血量；FLR 显示可释放次数；武器名不溢出。HUD 字体换成 SP2 的 Military（Jefferies）。切换武器时底部显示 `WEAPON:<名字>`（1.8 秒淡出）。
-- 环境/反射（0.13.49–0.13.55、0.13.81–0.13.82）：隧道内机体受光偏黄；静态反射（低画质 Static）换用隧道环境 cubemap；进/出隧道 0.8 秒淡入淡出；0.13.82 起按宽厅/普通通道/长直道三套静态 cubemap 自动切换（宽厅暗而偏冷、通道暖橙、长直道暖黄），跨区 1.2 秒平滑过渡。
-- 幽灵机（0.13.86–0.13.91）：绿色 AC7 F-22A、无碰撞；`[Ghost] Mode=1` = 永远在你前方 100 m（沿最快记录路径），`Mode=2` = 按真实时间回放最快完成记录；每次进隧道重新开始并淡入，离开/回放结束淡出。自动记录隧道内飞行（50Hz CSV，tracks 目录）；只选同方向、完整且最快的记录。当前最快完整记录 163.25 秒（南向）。轨迹做高斯平滑 + Hermite 插值、连续投影 + 渲染帧外推，翼尖有两条本地空间淡出涡流线。`[Ghost]` 可调 Mode / LeadMeters / FadeSeconds / Opacity / VortexLines 等。
-- 敌机/战斗：12 架敌机换成 AC7 F-22A 模型（三套涂装；0.13.42–0.13.43 调整机体受光/烘焙光照）；原有 AA 炮/SAM/敌机导弹、门规则、竞速、队伍保护与击杀减时等玩法照旧。
-- 相机地形碰撞（0.13.92）：竞技场内非第一人称相机（Orbit/Chase/Fly-By 等）加了统一的地形碰撞兜底，避免穿墙/穿地；第一人称/驾驶舱和 AC5 HUD View 不做回推。
+【操作】
+- 用游戏原本的切换视角键选择 AC5 HUD View（第一人称机头视角）或 AC5 Chase View（第三人称追尾）。
+- AC5 HUD View：按住鼠标左键拖动转头；滚轮缩窄 FOV。AC5 Chase View：按住鼠标左键拖动环视，松开回正。
+- 在 Settings → Controls → Craft 绑定 Look at Target (AC5) 后：默认按住该键注视当前目标，松开回正。Gravy 菜单 [LookAt] Toggle 改为 true 后变成按一下开启、再按一下关闭。
+- 注视期间相机会平滑转向目标，底部纸飞机显示玩家机头朝向；没有选中目标时镜头保持正常。
+- 干扰弹使用游戏原本的按键；切换武器时底部会显示 WEAPON:<名字>。
 
-【内容】
-- AC5 M27a 要塞隧道竞技场，双车道镜像隧道 + 长直道合并大厅（512 m 一根柱子）+ 北面城市。
-- 8 个地面炮位（30 秒重生）：首次生成和每次重生都 50/50 随机成为 SAM 发射车或 AA 炮；12 架 F-22A 敌机（AC7 F-22A 模型，15 秒重生，200 m/s 整条隧道环飞，三套随机涂装，随机名字）。
-- 敌方单位由主机权威模拟（0.12.36 起）：只有主机选择目标、瞄准、开火、发射导弹、判断伤害/击毁/重生/换型和随机名字；其他玩家只本地显示，并把“自己命中的单位伤害”和“自己放的干扰弹”上报主机。主机清空单位后各端状态随之消失。
-- F-22A 被击落：冒烟 + 桶滚俯冲 → 砸地爆炸；击杀提示在命中那一刻发出，不再等坠地。
-- AA 炮 / SAM / F-22A 都要“看见目标才开火”：被地形、隧道壁、建筑或其他飞机挡住视线时不会锁定/连射；目标躲到掩体后立即停火，重新露出后再判断。判定用玩家人物（飞机被击毁后也有效）。
-- SAM 发射车（AC5 SAM 模型）：不装机炮，只发射 AC5 标准导弹；与 AA 炮共用 8 个炮位。
-- 炮台朝向（0.13.9 起）：AA 炮与 SAM 在锁定/开火时会转成面朝实际发射方向——AA 炮朝向它的提前瞄准点，SAM 朝向锁定飞机的当前位置；AA 炮口随炮管旋转；F-22A 保持机头朝前。主机通过状态同步炮台朝向，客户端一致显示。
-- 敌方导弹（0.13.5–0.13.7 制导，0.12.37 碰炸）：F-22A / SAM 的导弹速度 250 m/s、寿命 30 s，距目标不足 200 m 时不发射；发射方向直接指向目标飞机当前位置，飞行中每帧以最大 15°/秒 的角速度朝目标飞机当前位置转向（追踪位置，不是提前量/瞄准点）；只在路径实际撞到非触发器碰撞体（目标飞机、隧道、地形、门等，忽略发射者自身）时在命中点爆炸；没有近炸引信，也不会在旧瞄准点空爆；30 秒内没撞到任何东西就静默消失（不爆炸）。来袭时有 WARNING / LOCKED 提示。目标释放热诱弹/箔条等干扰弹时，飞向它的导弹会脱锁：不再警告、不再追踪，沿当前方向直飞。各端的镜像导弹也按同样的 15°/秒 追踪并在脱锁时由主机广播同步。
-- 门规则（0.13.19 起）：普通自动门仍是靠近 1200 m 打开、1600 m 关闭。单车道处的门（南北端附近 + 隧道中单路段的 4 扇门）改为靠近开启；剩下的双车道高低杠门仍“靠近关闭”，但只在门中心 120 m 内恰好有 1 架快飞机（>60 m/s 且在隧道内）时才关，离开 200 m 解除，2 架及以上快飞机同时在 200 m 内时强制保持打开；F-22A 在 2500 m 内强制打开。门由每个客户端本地判定。
-- 白鸟 BOSS（Arkbird，0.13.x）：主机在 Gravy 菜单「白鸟 BOSS」里点「生成白鸟 BOSS（主机）」，会在主机飞机正上方 5000 ft（1524 m）生成；生成后沿主机当时的水平前向以 200 m/s 匀速巡航、高度固定、不跟随主机；有目标框和顶部血条，血量默认 3000（[Boss] Health），由主机权威扣血（子弹/机炮/爆炸）。血量归零后约 12 秒俯冲坠向地形（[Boss] FallSeconds 3–60 可调），撞地时在落点产生一次 scale 5 爆炸，随后消失并播报击杀。当前只做本体，不攻击；点「移除白鸟 BOSS」可立即移除且不播报。只有 body 本体（其余 8 个部件、激光/导弹/UAV 未做）。
-- 模型修复（0.13.1–0.13.3）：AC5 的 ACM 网格实际是三角带，之前提取的 OBJ 按扇形三角化会在模型上留破洞；现在 AA 炮、SAM、SU-47、SU-47 导弹、白鸟 BOSS 全部从原始 ACM 按三角带重建，模型完整。
-- 雾/云（0.13.4 修正）：竞技场使用本地清空大气 + 可调蓝色远雾（[Environment] HazeStrength 默认 35，ClearSky 默认开），只在距离竞技场 AtmosphereRange（默认 8000 m）内接管天气，超出范围恢复原版雾/云；距离判定同时看飞机和步行人物——坠机/跳伞后不会再把竞技场雾套到主世界远处地形上。体积云只在竞技场足迹内（隧道/山/城市/岛周）隐藏，离开后恢复；雾/云切换即时生效。
-- 隧道内机体光照偏黄（0.13.8）：进隧道后（飞机或步行）把方向光（太阳光）与环境光调成暖黄，让飞机机体受光偏黄；出隧道恢复原光照。这不是整屏滤镜，HUD 与整屏不会被染黄。[Environment] TunnelTint 控制强度（0–100，默认 75，0=关闭），0.35 秒淡入淡出。
-- 小地图（现版）：仅隧道内显示在屏幕左下角，进/出 0.45 秒淡入淡出；UGUI/GPU 绘制真实隧道平面图并随玩家朝向旋转（玩家箭头固定朝上），显示前方约 2.5 km、后方约 0.6 km，右侧为北向上的全隧道预览条，底部提示前方转弯；被锁定变红。0.13.83 起额外显示敌机/所有玩家飞机（白色纸飞机）、地面 AA/SAM（白色方点）、敌方导弹（短白线）、选中目标慢闪，并自动缩放以同时看见玩家和选中目标（目标在身后也成立）。
-- 城市地面使用 AC5 原版地形图集（城市北段 z ≥ 24576；原图偏暗已做 gamma 提亮）；南边的山和隧道仍用 2048² 草地反照率 + 法线贴图（地形视觉网格 4× 细分、平滑法线，碰撞网格保持 256 m）。
-- 贴图高清化（第二轮）：对象 256→2048、敌机三套涂装 512→4096、AA 炮/SAM/导弹/维修车按比例；SAM 另加 512² 贴图；三线性 + 8x 各向异性。
-- 北口入口前地面修复与暴风雨天气碎片修复保留。
-- 原版竞速活动「AC5 隧道竞速」：活动列表 Air Races 分类里选它，从城市侧（北口）起飞，沿隧道向南穿过约 64 个检查点飞到南口（双车道段两条车道各有一个检查点环，触发同一个检查点序号）；使用游戏原版竞速的倒计时/计时/排名/检查点重生/结算（1 圈，需在 DefaultMap 使用；1 星 ≤6:30、2 星 ≤4:30、3 星 ≤4:00）。
-- 竞速起始点（0.13.19；0.13.25 坐标系随竞技场搬家）：13 个横向错开的起始点（x = 500000 ± 100…600，间隔 100 m，同 z=-480500/高度/初速）；每名玩家分到不同起始点，开局不再撞在一起。起点坐标现在由新的北起点实时派生，不再写死旧坐标。
-- 道具赛模式 / 后追补偿（0.13.18–0.13.23）：在活动页选中「AC5 隧道竞速」后，下方设置里有「道具赛模式」开关（默认关；发起者切换后随活动数据同步给所有玩家）。开启后才会启用后追补偿：比赛开始、≥2 名真人时，落后于领跑者的玩家减阻（最多 −80%，阻力×0.2），领跑者按与最近后方追兵的差距加阻（最多 +150%，阻力×2.5）；PID 目标是把差距保持在 800 m 内（Kp=0.003、Ki=0.0002、Kd=0.005，带抗饱和）。不改飞机气动/XML/飞控，每端只作用自己的飞机。该模式目前只控制后追补偿，没有另外发放道具或武器（玩家用自己的飞机武器）。
-- 起跑保护与 PvP（0.13.20）：AC5 隧道竞速开局（≥2 名真人）时全员队伍 3（友方、玩家之间不能互相锁定/伤害）；领跑者通过第一个分叉口（第一段双车道的北端）后，全体改成各自不同的队伍并设为中立（可以互相锁定/攻击）；比赛结束时仍为队伍 3 的恢复原队伍，已中立的保持。队伍由主机修改、各端同步目标框。
-- 完赛等待（0.13.20）：第一个完赛者出现后约 90 秒结束比赛（原版约 30 秒）。
-- 目标锁定与遮挡（0.13.22）：赛道检查点的触发球不再误挡锁定（改为脚本按距离触发检查点，检查点通过/跳过/圈规则不变）。隧道墙、弯道以及另一条车道后的目标仍会被正常遮挡；开局到第一个分叉口前因全员队伍 3 也不能互相锁定（设计如此，过叉口后即可锁定）。
-- 击杀减时（0.13.23）：比赛里真人击杀真人后，击杀者的完赛时间会减少：减少秒数 = 击杀时比赛已进行的分钟数 × 5 秒（例如 2:00 击杀 −10 秒、4:00 击杀 −20 秒）；每名玩家每场累计上限 60 秒；AI/单位击杀不算。扣减在击杀者到达终点完赛时生效（结算/排名/最佳成绩显示扣减后的 Final 时间）。配置见 [Race]。
-- 城市补件（0.13.24）：修回被“漂浮物阈值”误删的 9 个城市高楼构件（幕墙竖板和屋顶/平台板，位于已包含的高楼上，底部高出地形 38–49 m）；城市几栋楼不再缺幕墙/屋顶。
-- 竞技场搬家（0.13.25）：旧位置 (100000, -60000) 正好贴着原版 SP2 世界内容——飞到隧道 z≈-39 km 时游戏会把原版主岛地形（12 块 8100² MicroSplat）和 61 个原版断桥残骸（SuspensionBridge*_Broken / BridgeSimpleDestroyed*）流送进来，造成一次 555 ms 卡顿（+83 MB 堆、5 次 GC）。现在整个 AC5 竞技场搬到远离原版世界的位置：approach=(500000,1178,-400000)、南口=(500000,1108,-403300)、北侧起点≈(500000,1308,-480500)。几何/贴图完全不变（只是整体平移），不影响隧道、城市、竞速检查点和所有玩法。原版 SP2 主岛离新位置很远，不要再从主岛飞过来——请直接用 AC5 的 4 个起点或「AC5 隧道竞速」活动。
-- 隧道音乐：进入隧道时从 resources/music 随机播放三首 OGG 中的一首（0030_M04A_aif、0058_M23A_aif、0334_R27B_BGM_aif；1.5 s 淡入，不会与上一次重复），离开时 2.5 s 淡出并恢复原版音乐；播放时原版音乐会被压低。配置 [TunnelMusic] Enabled=true、Volume=0.5（0–1）。
-- 隧道单位总开关：Gravy 菜单「隧道单位」里的“启用隧道单位（AA炮/SU-47）”。关闭时主机立刻清除场上所有 AA 炮/SAM、SU-47、在飞导弹和炮弹并停止重生；客户端关闭只在本机隐藏显示；重新开启时主机重新生成一批，客户端重新显示主机同步的单位。门和地形不受影响。
+【当前内容摘要】
+- AC5 M27a 要塞隧道竞技场：双车道镜像隧道、长直道合并大厅、北面城市；8 个地面炮位（AC7 gepa「猎豹」AA 炮 / AC7 avng「复仇者」SAM，30 秒重生）；12 架敌机为 F-22A / F-16C / Su-37 各 4 架（15 秒重生、200 m/s 环飞、随机名字）。
+- 敌方单位由主机权威模拟；玩家客户端只显示并上报命中和干扰弹；白鸟 BOSS 由主机在 Gravy 菜单生成，固定 5000 ft、200 m/s 巡航、约 12 秒俯冲坠地并产生一次 scale 5 爆炸，当前只做本体、不攻击。
+- 原版竞速活动「AC5 隧道竞速」、道具赛模式/后追补偿、开局队伍保护与 PvP、击杀减时、90 秒完赛等待、门规则、小地图、静态反射与隧道内暖黄机体光照均保留。
+- 幽灵机纯视觉、无碰撞、不联网；自动录制 50 Hz 轨迹并从同方向完整记录里选最快的；当前参考记录为南向 163.25 秒。[Ghost] Mode=1 永远在前方 100 m，Mode=2 按真实时间回放。
 
 【配置】
-首次进游戏会自动生成 BepInEx\config\local.sp2.ac5tunnel.cfg，可改：
-[General] Enabled（总开关）、[Tunnel] StartSpeed（Gravy 传送初速）、
-[Environment] ClearSky / HazeStrength / AtmosphereRange / TunnelTint（隧道内机体光照偏黄强度 0–100，默认 75，0=关闭）、
-[TunnelMusic] Enabled / Volume（0–1，默认 0.5）、
-[Units] Enabled（隧道单位总开关）、
-[Boss] Health（默认 3000）/ FallSeconds（3–60，默认 12）/ ShowHealthBar / SpawnNow / DespawnNow、
-[Catchup] Enabled / TargetMeters（默认 800）/ MaxDragChangePercent（后车最大降阻%，默认 80）/ LeaderMaxDragIncreasePercent（领跑者最大加阻%，默认 150，可到 300）/ Kp（0.003）/ Ki（0.0002）/ Kd（0.005）——只在「道具赛模式」开启时生效、
-[Race] KillTimeBonusEnabled / KillTimeBonusSecondsPerMinute（默认 5，击杀时已进行分钟数×该值）/ KillTimeBonusMaxPerRaceSeconds（默认 60，每场累计上限）。
-传送在 Gravy 菜单「传送」分组：传送到南口 / 传送到北口（城市）；「白鸟 BOSS」分组：生成/移除白鸟 BOSS（仅主机）。
-竞技场的位置/大小/朝向已硬编码（FixedScale=1、FixedYaw=180、FixedApproachX=500000、FixedApproachZ=-400000、FixedBaseY=-12），所有玩家完全一致；旧 cfg 的 [Placement] 段会被忽略。
-
-【0.13.26–0.13.92 新增配置（BepInEx\config\local.sp2.ac5tunnel.cfg / Gravy）】
-[HudView] Enabled / ShowHeading / ShowSpeedAlt / ShowVelocityVector / ShowPitchLadder / ShowWeapons / ShowWhiskey / UnitSystem / Fov / ForwardClearance / UpOffset / WeaponSwitchSeconds（切换武器提示秒数，默认 1.8）
-[Ghost] Record（自动记录轨迹，默认 true）/ SampleHz（默认 50，FixedUpdate 物理帧采样）/ Mode（0 关闭，1 永远在前方 100 米，2 按真实时间回放最快完整记录；默认 2；本机当前是 1）/ LeadMeters（默认 100）/ FadeSeconds（默认 0.6）/ Opacity（默认 0.55）/ VortexLines（翼尖涡流，默认 true）/ VortexSeconds（默认 0.7）/ VortexWidth（默认 0.6）
-params.cfg 提供默认参数；params.local.cfg（Gravy 修改后生成）只在本机覆盖，删掉即可恢复 params.cfg 默认值。
+默认参数在 BepInEx\plugins\SP2AC5Tunnel\resources\params.cfg；Gravy 修改会写到同目录 params.local.cfg（只在本机覆盖，删掉即恢复默认）。
+常用分组：
+[LookAt] Enabled / Toggle（false=按住，true=切换）/ Smooth（默认 6）/ ShowHeading
+[ChaseView] Enabled / Distance / Height / RollCoupling / GOffsetMeters / GCap
+[HudView] ShowWeapons / ShowTargetBox / ShowAircraftView / ShowInCockpit / ShowWhiskey / ShowPitchLadder 等
+[Ghost] Mode / RandomModels / AllAC7Models / LeadMeters / FadeSeconds / Opacity / VortexLines
+[GunTracerFx] Enabled / LocalPlayerOnly / TrailEnabled / TrailLength / TrailOpacity
+[Missiles] ProportionalNavigationGain / MissileSpeed / MissileTurnRateDegPerSec / MissileLifetime
+[TunnelMusic] Enabled / Volume；[SoundReplace] Enabled；[Units] Enabled；[Boss] Health / FallSeconds
+完整的 BepInEx 配置在 BepInEx\config\local.sp2.ac5tunnel.cfg，也能在 Gravy 菜单里修改。
