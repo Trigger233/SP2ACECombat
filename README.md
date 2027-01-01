@@ -1,129 +1,148 @@
-# Null的服务器资源包-皇牌空战 / SP2ACECombat
+# 皇牌空战·隧道风暴 / Ace Combat: Tunnel Storm
 
-SimplePlanes 2 的 AC5 M27a「癫疯之作」隧道竞技场 mod：把 ACE COMBAT 5 的 M27a 要塞隧道、城市、白鸟 BOSS 和原版竞速活动搬进 SP2，并附带 AC5 风格 HUD、小地图和幽灵机。
+**把《皇牌空战5》M27a 的隧道要塞搬进《SimplePlanes 2》的多人地图 mod。**
 
-当前开发源码：**0.13.108 / Revision 255**（含 H5 墙面法线与自动灯位体积光试验）
+你开着自己的 SimplePlanes 2 飞机，从城市一侧进入一条贯穿山体的长隧道：钻过自动门、躲避防空炮和敌机，和朋友竞速或互相攻击；白鸟 BOSS 会在主机头顶现身。隧道里配有 AC5 风格的 HUD、小地图、10 首音乐和绿色幽灵机。
 
-最新发布包：**0.13.92 / Revision 253**（见 Releases；0.13.108 尚未打包）
+> **English:** Ace Combat: Tunnel Storm is a multiplayer map mod for SimplePlanes 2. It recreates Ace Combat 5's M27a tunnel fortress as a long underground arena with gates, AA guns, enemy aircraft, a boss, AC5-style HUD/minimap/music and ghost aircraft. The Ace Combat 7 aircraft included here are enemy and ghost visuals only — they are not pilotable SimplePlanes 2 craft.
 
-下载：[GitHub Releases](https://github.com/Trigger233/SP2ACECombat/releases)
+## 下载
 
-## 下载与安装
+- 最新版本：**0.13.196**（Revision 255）
+- 发布包：[GitHub Releases](https://github.com/Trigger233/SP2ACECombat/releases)（文件 `AceCombatTunnelStorm-0.13.196.zip`）
+- 需要 **SimplePlanes 2**（开发基线 0.7.11.104）和 **BepInEx 5**
+- 多人游戏时，所有玩家必须使用同一个版本
 
-到 Releases 下载单包 `癫疯之作.zip`（最新发布版 0.13.92，约 85.9 MB），**整个压缩包解压到 SimplePlanes 2 游戏根目录**（和 `SimplePlanes 2.exe` 同一层）覆盖旧版即可。
+## 安装
 
-- 需要 BepInEx 5（64 位 Mono）。
-- 游戏版本基线：SimplePlanes 2 0.7.11.104。
-- 0.13.26 起开发时把 DLL 和 resources 拆开，但发布仍然只提供一个完整 zip；DLL 约 590 KB，贴图/模型/小地图/音乐在 `resources/`。
-- 压缩包不包含 `params.local.cfg`（本机 Gravy 覆盖设置）；删除它会恢复 `params.cfg` 的默认参数。
-- 多人模式要求所有人使用同一个版本。当前发布包是 0.13.92；仓库源码开发版是 0.13.108（尚未打包）。同时装了 SP2SandboxAdmin 的，请使用 1.9.778 或更新。
-- 旧版 SP2SoundReplace（1.6.0 或更早）请升级到 1.6.1+，避免隧道里同时播放两份音乐。
+1. 确认游戏根目录已有 BepInEx 5（能看到 `BepInEx` 文件夹）。
+2. 把发布包**整个**解压到 SimplePlanes 2 根目录（和 `SimplePlanes 2.exe` 同一层），提示覆盖时选“是”。
+3. 需要覆盖的不只是 DLL：`resources\` 里有地形、模型、幽灵机、音乐和音效。
+4. 本机的 `params.local.cfg` 不会随包发布，留在原处即可；删掉它会恢复默认参数。
+5. 音效替换已内置，由 `[SoundReplace] Enabled` 控制，默认开启。如果还装着旧的独立 SP2SoundReplace，建议移除，避免重复替换。
 
-详细的装法、主要更新和配置说明见 [安装说明.txt](安装说明.txt)（0.13.92 发布版文档）。0.13.93 之后的开发改动见下方“开发源码中的改动”。
+压缩包内还附带 `安装说明.txt`，包含更详细的配置与多人说明。
 
-## 操作
+## 能玩什么
 
-- 用游戏原本的切换视角键选择 **AC5 HUD View**（第一人称机头视角）。
-- 在 AC5 HUD View 里左键拖动转头；滚轮只缩窄 FOV，不能超过初始 Fov。
-- 其他相机（Orbit、Chase、Fly-By 等）继续使用游戏原生操作。
-- 切换机炮/导弹时底部会显示 `WEAPON:<名字>`。
-- 干扰弹使用游戏原本的按键。
+### 隧道、城市与竞速
 
-## 主要功能
+- AC5 M27a 要塞隧道竞技场：双车道镜像隧道、长直道合并大厅、北侧城市、自动门和高低杠门。
+- 原版竞速活动 **AC5 隧道竞速**：64 个检查点、13 个错开的出生点，从城市侧（北口）出发；使用游戏原版的计时、排名、检查点重生和结算。1 星 ≤6:30、2 星 ≤4:30、3 星 ≤4:00。
+- 竞速可选「道具赛模式」：开启后启用后追补偿，后车减阻、领跑者加阻，把差距往 800 m 拉；目前不会额外发道具，武器仍用你自己的。
+- 开局先全员友方，过第一个分叉口后开放 PvP；先完赛的玩家出现后约 90 秒结束比赛。
+- 真人击杀真人可减少完赛时间：按击杀时比赛分钟数增加，每场最多减少 60 秒。
 
-### AC5 HUD View
+### 敌人与白鸟 BOSS
 
-作为真正的 `CameraController` 加入游戏相机列表，用游戏切换视角键切换。包含：
+- 8 个地面炮位，随机生成 AC7 的 AA 炮（gepa「猎豹」）或 SAM 车（avng「复仇者」），30 秒重生。
+- 12 架敌机：F-22A / F-16C / Su-37 各 4 架，15 秒重生、200 m/s 环飞。
+- 敌方单位完全由主机模拟；其他玩家只显示并由主机同步伤害、击毁、重生和名字。
+- 敌方导弹速度 250 m/s、寿命 30 秒、最小发射距离 200 m，只碰炸；当前制导为比例导引，系数 0.3，最大转向 15°/秒。干扰弹会使导弹脱锁。
+- 白鸟（Arkbird）由主机在 Gravy 菜单生成，固定在主机上空 5000 ft，200 m/s 巡航；当前只做了本体、血条和击落动画，约 12 秒俯冲坠地后产生一次大爆炸，不会攻击。
 
-- 俯仰梯、航向带、SPEED / ALT 标尺、速度矢量
-- 中央 W 机头标（显示 W 时隐藏游戏原生机枪中心准星，导弹导引圈保留）
-- 动态武器栏：GUN、按真实名字列出的其他武器、DMG、FLR
-- SPEED 右侧从下往上的油门线，加力时显示带框 `A/B`
-- HUD 字体为游戏自带的 Military（Jefferies）；切换武器时底部显示 `WEAPON:<名字>`
-- 被锁定/来袭时全部自制 HUD 变红
+### 屏幕、HUD 与相机
 
-武器栏细节：GUN 只统计当前选中的炮，不把机枪和其他炮加在一起；其他武器按名字合并后始终显示；只有当前选中的武器行画框；DMG 包含结构损失和存活部件血量；FLR 显示剩余可释放次数，不把多个发射器的弹药相加。
+- **AC5 HUD View**：第一人称机头视角，包含俯仰梯、航向带、SPEED/ALT、速度矢量、W 机头标、油门线、A/B、武器栏、DMG 和 FLR 等 AC5 风格 HUD。
+- **AC5 Chase View**：第三人称追尾视角，机后上方跟随、随滚转、速度拉远、加速度镜头偏移；按住鼠标左键可环视，松开平滑回正。同样显示 AC5 HUD、武器栏、目标框和飞机图标。
+- AC7 风格目标框：随距离缩放、锁定显示 X、选中目标慢闪、所有目标显示名字与距离；点击目标框可以切换当前目标，友军显示蓝色。
+- 右下角飞机图标是玩家当前飞机的实时俯视渲染，在出生/重生时立即生成。
+- `DMG` 显示：按部件受损比例从高到低取最严重的 30%（向上取整、至少 1 个）累加，可超过 100%。
+- 字体为 SP2 的 Military（Jefferies）；切换武器时屏幕下方会显示 `WEAPON:<名字>`。
 
-### 小地图
+### 注视敌机
 
-只在隧道内（飞机或步行）显示，左下角，进/出 0.45 秒淡入淡出。
+在游戏原版 **Settings → Controls → Craft** 里找到 **Look at Target (AC5)**，自己绑定一个按键（没有默认键位）。
 
-- GPU/UGUI 绘制真实隧道平面图，玩家朝向始终朝上；右侧是全隧道预览条
-- 白色纸飞机：敌机、所有玩家飞机和自己
-- 白色方点：地面 AA / SAM
-- 短白线：所有敌方导弹
-- 当前选中目标缓慢闪烁
-- 自动缩放：以玩家和选中目标的中点为视图中心，目标在身后也会保证两者都在视野里；没有选中目标时回到默认前方 2.5 km / 后方 0.6 km
-- 被锁定变红（和原生 WARNING / LOCKED 状态一致）
+- 默认是**按住**：按住时 AC5 HUD / Chase 相机会平滑转向当前选中目标，松开回正。第三人称会绕着飞机旋转，让目标保持在画面中心。
+- 打开 Gravy 菜单里的 `[LookAt] Toggle`，或把 `params.cfg` 里的 `[LookAt] Toggle` 改为 `true`，就变成**按一下切换**。
+- 注视时屏幕下方会显示纸飞机，指示玩家飞机机头相对当前相机的朝向。
+- `[LookAt] Smooth` 可调转向速度；`ShowHeading` 控制纸飞机显示。
 
 ### 幽灵机
 
-绿色 AC7 F-22A，纯视觉，无碰撞、无脚本，不影响飞行/物理/联网。
+- 覆盖 AC7 全部 48 型可驾驶机体的幽灵机外观，包含 DLC 与 Top Gun 变体；每次进入隧道随机更换，不会连续两次相同。
+- 当前多数机型的幽灵外观来自低模导出，部分会比较方块；F-22A / F-16C / Su-37 使用较精细的机身。
+- 敌人仍然只用 F-22A / F-16C / Su-37；`[Ghost] AllAC7Models` 可以关闭全部机型列表，回到原来的三型。
+- 幽灵机纯视觉、无碰撞、不联网；会自动录制你的隧道飞行轨迹（默认 50 Hz），并在下次从同方向、完整记录里挑最快的一条回放。当前内置参考记录为南向 163.25 秒。
+- `[Ghost] Mode=1`：幽灵永远在前方 100 m；`Mode=2`（默认）：按真实时间回放最快记录。
 
-- `[Ghost] Mode=1`：幽灵永远在玩家前方 100 米（沿最快记录路径）
-- `[Ghost] Mode=2`：按真实时间回放最快完成记录（默认）
-- 每次进入隧道都会重新加载、重置并淡入；离开或回放结束淡出
-- 自动记录本地飞机在隧道内的位置/姿态（默认 50 Hz，固定物理帧采样，`<插件目录>\tracks\*.csv`），只从**同方向、完整**的记录里选耗时最短的
-- 轨迹做平滑和渲染帧外推；翼尖带两条本地空间的淡出涡流线
-- 当前仓库生成时的最快完整记录：南向 163.25 秒（`track_20261231_003556.csv`）
-- 配置见 `[Ghost]`：`Mode`、`LeadMeters`（默认 100）、`FadeSeconds`、`Opacity`、`VortexLines`、`VortexSeconds`、`VortexWidth`
+### 小地图、音乐与音效
 
-### 竞技场、敌人和活动
+- 左下角小地图只在隧道内显示，使用真实隧道平面图；玩家箭头固定朝上，前方约 2.5 km。右侧是整个隧道的总览条，底部提示前方弯道。
+- 小地图显示敌机、所有玩家、自己、AA/SAM、敌方导弹和选中目标；被锁定时变红，并自动缩放以包含你和目标。
+- 隧道音乐共 10 首 OGG（AC5 / AC8 曲目），进入隧道随机播放、离开淡出恢复；小地图左上角显示当前曲名。
+- 音效替换整合在主 mod 中（警报、机炮、爆炸、目标锁定与部分界面声），可整体关闭。
 
-- AC5 M27a 隧道竞技场：双车道镜像隧道、长直道合并大厅和北面城市
-- 8 个地面炮位（SAM / AA 炮随机）；12 架 AC7 F-22A 敌机
-- 敌方单位主机权威；白鸟 BOSS 由主机生成，现只做本体和击落动画
-- 原版竞速活动 `AC5 隧道竞速`、原版传送点、自动门、隧道音乐、击杀减时、后追补偿等
-- 竞技场内非第一人称相机（Orbit/Chase/Fly-By 等）有统一的地形碰撞兜底，避免穿墙/穿地
+## 操作速查
 
-### 静态反射与环境
-
-- 隧道内机体光照偏黄（方向光 + 环境光，不是全屏滤镜）
-- 低画质 Static 反射：隧道内换用静态环境 cubemap；按宽厅 / 普通通道 / 长直道三套自动切换，跨区平滑过渡
-- 竞技场独立雾/云处理，远离竞技场后恢复原版天气
-
-### 开发源码中的改动（0.13.93–0.13.108，尚未打包）
-
-- **mode 0 自动门（0.13.93）**：关门/解除距离按最近的、速度大于 60 m/s 的快机沿隧道方向的速度动态计算（`enter = min(120, 0.5v)`、`exit = min(200, max(enter + 15, 0.8v))`），200 m 内有两架及以上飞机（含慢速螺旋桨）时保持打开；mode 1 不变。
-- **H5 墙面法线试验（0.13.101–0.13.103）**：只对 H5 宽厅的 52 个竖直墙面三角形使用 URP/Lit 和运行时法线贴图；原预烘焙贴图保留为自发光底图以维持原色/亮度，灯只在 H5 ±1500 m 启用。全隧道地面法线试验已关闭，其他墙面保持原样用于对比。
-- **自动灯位体积光原型（0.13.106–0.13.108）**：从 `tex005` 的亮斑经 H5 内墙 UV 反推 16 个壁灯位置；0.13.108 已关闭硬边锥体网格，改为每盏灯沿 60 m 光束叠 9 层径向渐变 billboard 光晕（透明度 0.09、尺寸 6→30 m）形成柔边散射。旧的 3 个手动天花板光柱已关闭；仅 H5，其他隧道段不变。
-- 这些改动集中在 `[NormalTest]`、`[WallNormalTest]`、`[VolumetricTest]`、`[LampVolumetricTest]` 参数分组，可用开关关闭；`params.local.cfg` 不随包发布。
+- **切换视角**：用游戏原本的切换视角键选择 `AC5 HUD View` 或 `AC5 Chase View`。
+- **转头/环视**：AC5 HUD View 和 Chase View 都按住鼠标左键拖动；HUD View 用滚轮缩窄 FOV。
+- **注视目标**：先在 Settings → Controls → Craft 绑定 `Look at Target (AC5)`，然后在 AC5 HUD / Chase 视角里按住（或切换模式开启后保持开启）。
+- **干扰弹**：游戏原本的干扰弹按键。
+- **武器切换**：游戏原本的切换武器按键。
 
 ## 配置
 
-- BepInEx 配置：`BepInEx\config\local.sp2.ac5tunnel.cfg`（Gravy 中也可改）
 - 默认参数：`BepInEx\plugins\SP2AC5Tunnel\resources\params.cfg`
-- 本机覆盖：`resources\params.local.cfg`（Gravy 修改后生成，不随包发布）
+- 本机 Gravy 覆盖：同目录 `params.local.cfg`（不随包发布，删除即恢复默认）
+- Gravy / BepInEx 配置：`BepInEx\config\local.sp2.ac5tunnel.cfg`
 
-主要分组：`[HudView]`、`[Ghost]`、`[Environment]`、`[Units]`、`[Boss]`、`[Catchup]`、`[Race]`、`[Minimap]`，以及开发版的 `[NormalTest]`、`[WallNormalTest]`、`[VolumetricTest]`、`[LampVolumetricTest]`。完整发布说明见 [安装说明.txt](安装说明.txt)。
+常用分组：
 
-## 构建
+```ini
+[LookAt]
+Enabled = true
+Toggle = false      ; false=按住，true=切换
+Smooth = 6.0
+ShowHeading = true
 
-需要 Windows、.NET Framework 4.0 的 `csc.exe`、SimplePlanes 2 + BepInEx 5，以及 BepInEx 的 `BepInEx.dll`、`0Harmony.dll`。
+[ChaseView]
+Enabled = true
+Distance = 18
+Height = 3.5
+GOffsetMeters = 1.25
+GCap = 12
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -NoDeploy
+[Ghost]
+Mode = 2
+RandomModels = true
+AllAC7Models = true
+
+[HudView]
+ShowTargetBox = true
+ShowAircraftView = true
+ShowWhiskey = true
+
+[GunTracerFx]
+Enabled = true
+LocalPlayerOnly = true
+TrailEnabled = true
+TrailLength = 25
 ```
 
-默认游戏目录是 `C:\SteamGames\Steam\steamapps\common\SimplePlanes 2`，可用 `-GameDir` 指定。输出在 `dist\SP2AC5Tunnel.dll`；`-NoDeploy` 只编译不复制。构建只重新编译 DLL，不会自动把 `assets`/`resources` 复制进游戏插件目录。
+其他分组还有 `[TunnelMusic]`、`[SoundReplace]`、`[Environment]`、`[Units]`、`[Boss]`、`[Catchup]`、`[Race]`、`[Minimap]` 等。
 
-源码使用 C# 5 语法（`csc` 系统编译器）；新增代码时不要使用 C# 6+ 语法。
+## 已知说明
 
-`tools/` 下是资源/地图生成脚本，其中部分脚本需要从 ACE COMBAT 5 / AC7 提取的原始数据；这些原始提取物没有完整包含在仓库里。
+- **这不是“驾驶 AC7 飞机”的 mod**。AC7 机体只用作敌方/幽灵机外观，并不能作为 SimplePlanes 2 的载具驾驶；本 mod 里你驾驶的是自己的 SP2 飞机。
+- 幽灵机目前包含全部 48 型可驾驶机体外观，但不少新导出模型是低模，细节有限。
+- 白鸟 BOSS 目前只有本体、血条和击落动画，不攻击，也没有分离的机翼/武器部件。
+- 0.13.16 起不再做联机版本兼容性检测，请自行确认所有玩家版本一致。
+- 英希溪谷 / Karst 实验地图不在本发布包中。
+- 建议保持 `SP2SoundReplace` 为集成版本；旧的独立版可能和内置音效替换重复。
 
-本仓库只提交源码、构建脚本、默认参数与文档。为保持仓库轻量，运行时大资源 **不放在 git 中**，而是放在 Releases 的 0.13.92 单包 zip 里：`assets/assets.pack`、`assets/ground_albedo.png`、`assets/ground_normal.png`、`assets/tunnel_minimap.png` 和 `resources/music/*.ogg`。如果要从源码重新构建 DLL，请先从发布包把 `resources/` 里的 assets.pack、ground_*.png、tunnel_minimap.png 复制到本仓库的 `assets/` 目录，然后运行 `build.ps1`。`resources/params.cfg` 已包含在仓库中。
+## 开发与构建
 
-## 仓库结构
+源码使用 BepInEx 5 + Harmony；主要文件：
 
-```text
-src/            BepInEx 插件源码
-assets/         运行时资源（assets.pack、地面贴图、小地图）
-resources/      默认参数和隧道音乐
-tools/          资源/地图生成工具
-build.ps1       DLL 构建脚本
-安装说明.txt    0.13.92 发布版的安装与更新说明
-```
+- `src\`：插件逻辑、HUD、相机、幽灵机、资源包读取
+- `tools\`：资源打包脚本
+- `resources\params.cfg`：默认参数
+- `build.ps1`：编译到 `dist\SP2AC5Tunnel.dll`
+
+发布包只包含 DLL、资源和安装说明；`params.local.cfg`、开发安装包备份和本地录制的幽灵轨迹不随发布包分发。
 
 ## 版权与声明
 
-本项目是非官方的 SimplePlanes 2 玩家 mod，与 Jundroo、Project Aces、Bandai Namco 没有关联。代码依 [LICENSE](LICENSE) 中的 MIT 许可发布；AC5 / AC7 / SimplePlanes 2 的模型、贴图、音乐等素材版权归原权利人所有，仅作为非商业玩家 mod 的组成部分使用。若你是相关权利人并希望移除某项素材，请提 Issue。
+这是非官方的玩家自制 mod，与 Jundroo、Bandai Namco 无关。《皇牌空战 5》《皇牌空战 7》的模型、贴图、音乐等素材版权归原权利方所有，仅用于非商业的粉丝创作与分享。
